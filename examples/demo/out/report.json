@@ -1,0 +1,2915 @@
+{
+  "tool": "water-loss",
+  "version": "0.1.0",
+  "note": "All data is synthetic: Synthetic Water District (fictional), its districts and its sources are invented. The water balance is modeled on the AWWA M36 / IWA water balance; this is a review tool, not an official AWWA audit or validation, and it makes no compliance claim. Every finding is a pattern in the records to review, not a conclusion about anyone. Thresholds and loss assumptions are local policy examples.",
+  "framing": "modeled on the AWWA M36 / IWA water balance",
+  "policy": "Example water loss review policy",
+  "period": {
+    "start": "2025-07-01",
+    "end": "2026-06-30",
+    "days": 365
+  },
+  "units": {
+    "volumes": "gallons",
+    "flows": "gallons per minute",
+    "money": "dollars"
+  },
+  "rates": {
+    "retail_rate": 6.85,
+    "production_cost": 1.42,
+    "per": "1,000 gallons"
+  },
+  "totals": {
+    "start": "2025-07-01",
+    "end": "2026-06-30",
+    "days": 365,
+    "production_rows": 1457,
+    "master_tests": 12,
+    "accounts": 3091,
+    "metered_accounts": 3076,
+    "active_accounts": 3046,
+    "read_rows": 43064,
+    "unbilled_rows": 103,
+    "flow_rows": 70078,
+    "sources": 4,
+    "cycles": 36910,
+    "estimated_cycles": 1041,
+    "data_issues": 10,
+    "review_findings": 36,
+    "subjects_with_findings": 36,
+    "dma_districts": 5
+  },
+  "balance": {
+    "siv_raw": 385557975,
+    "master_adjustment": 2556375,
+    "siv": 388114350,
+    "billed_metered": 292791899,
+    "billed_exported": 41146982,
+    "billed_retail_metered": 251644917,
+    "billed_unmetered": 876000,
+    "unmetered_accounts": 15,
+    "billed_authorized": 293667899,
+    "unbilled_metered": 3547970,
+    "unbilled_unmetered": 1302486,
+    "unbilled_authorized": 4850456,
+    "authorized": 298518355,
+    "water_losses": 89595995,
+    "unauthorized": 970286,
+    "meter_under": 4796095,
+    "data_handling": 731980,
+    "apparent": 6498361,
+    "real": 83097634,
+    "nrw": 94446451,
+    "nrw_pct": 24.3,
+    "losses_pct": 23.1,
+    "water_supplied": 346967368,
+    "nrw_pct_supplied": 27.2,
+    "apparent_cost": 44513.77,
+    "real_cost": 117998.64,
+    "unbilled_cost": 6887.65,
+    "nrw_cost": 169400.06,
+    "days": 365,
+    "carl_gpd": 227665.0,
+    "uarl_gpd": 57461.0,
+    "ili": 3.96,
+    "lp_miles": 12.88,
+    "density": 49.5,
+    "real_per_connection_day": 73.7,
+    "real_per_mile_day": 3648.0,
+    "ili_caveats": []
+  },
+  "uarl": {
+    "formula": "UARL (gallons/day) = (5.41 x Lm + 0.15 x Nc + 7.5 x Lp) x P",
+    "mains_miles": 62.4,
+    "service_connections": 3091,
+    "avg_service_length_ft": 22.0,
+    "lp_miles": 12.88,
+    "avg_pressure_psi": 64.0
+  },
+  "sources": [
+    {
+      "source": "Surface plant",
+      "meter": "MM-04",
+      "days": 365,
+      "raw": 126026063,
+      "corrected": 126472061,
+      "adjustment": 445998
+    },
+    {
+      "source": "Well 1",
+      "meter": "MM-01",
+      "days": 364,
+      "raw": 126431963,
+      "corrected": 126167307,
+      "adjustment": -264656
+    },
+    {
+      "source": "Well 2",
+      "meter": "MM-02",
+      "days": 364,
+      "raw": 101134290,
+      "corrected": 103451682,
+      "adjustment": 2317392
+    },
+    {
+      "source": "Well 3",
+      "meter": "MM-03",
+      "days": 364,
+      "raw": 31965659,
+      "corrected": 32023301,
+      "adjustment": 57642
+    }
+  ],
+  "master_meters": [
+    {
+      "meter": "MM-01",
+      "source": "Well 1",
+      "tests": [
+        {
+          "date": "2024-07-18",
+          "accuracy": 100.35
+        },
+        {
+          "date": "2025-04-09",
+          "accuracy": 100.15
+        },
+        {
+          "date": "2025-12-06",
+          "accuracy": 100.22
+        }
+      ],
+      "last_test": "2025-12-06",
+      "last_accuracy": 100.22,
+      "days_since": 206,
+      "overdue": false,
+      "outside": false,
+      "status": "ok"
+    },
+    {
+      "meter": "MM-02",
+      "source": "Well 2",
+      "tests": [
+        {
+          "date": "2024-06-04",
+          "accuracy": 100.27
+        },
+        {
+          "date": "2025-05-19",
+          "accuracy": 100.15
+        },
+        {
+          "date": "2026-02-28",
+          "accuracy": 96.8
+        }
+      ],
+      "last_test": "2026-02-28",
+      "last_accuracy": 96.8,
+      "days_since": 122,
+      "overdue": false,
+      "outside": true,
+      "status": "outside band"
+    },
+    {
+      "meter": "MM-03",
+      "source": "Well 3",
+      "tests": [
+        {
+          "date": "2023-10-20",
+          "accuracy": 100.12
+        },
+        {
+          "date": "2024-08-07",
+          "accuracy": 100.24
+        },
+        {
+          "date": "2025-03-26",
+          "accuracy": 99.82
+        }
+      ],
+      "last_test": "2025-03-26",
+      "last_accuracy": 99.82,
+      "days_since": 461,
+      "overdue": true,
+      "outside": false,
+      "status": "test overdue"
+    },
+    {
+      "meter": "MM-04",
+      "source": "Surface plant",
+      "tests": [
+        {
+          "date": "2024-07-02",
+          "accuracy": 100.47
+        },
+        {
+          "date": "2025-04-28",
+          "accuracy": 100.16
+        },
+        {
+          "date": "2025-11-02",
+          "accuracy": 99.58
+        }
+      ],
+      "last_test": "2025-11-02",
+      "last_accuracy": 99.58,
+      "days_since": 240,
+      "overdue": false,
+      "outside": false,
+      "status": "ok"
+    }
+  ],
+  "meter_age_bands": [
+    {
+      "band": "0-4 years",
+      "accuracy": 99.5,
+      "meters": 702,
+      "billed": 59301018,
+      "under": 297995
+    },
+    {
+      "band": "5-9 years",
+      "accuracy": 99.0,
+      "meters": 1045,
+      "billed": 88577246,
+      "under": 894720
+    },
+    {
+      "band": "10-14 years",
+      "accuracy": 98.0,
+      "meters": 606,
+      "billed": 51278290,
+      "under": 1046496
+    },
+    {
+      "band": "15-19 years",
+      "accuracy": 96.0,
+      "meters": 414,
+      "billed": 30118650,
+      "under": 1254944
+    },
+    {
+      "band": "20+ years",
+      "accuracy": 94.5,
+      "meters": 308,
+      "billed": 22369713,
+      "under": 1301941
+    }
+  ],
+  "districts": [
+    {
+      "district": "North zone",
+      "accounts": 640,
+      "active": 631,
+      "metered": 637,
+      "billed": 51812833,
+      "estimated": 1184190,
+      "estimated_pct": 2.3,
+      "under": 714315,
+      "under_pct": 1.38,
+      "aged": 62,
+      "aged_pct": 9.7,
+      "median_age": 7
+    },
+    {
+      "district": "East zone",
+      "accounts": 590,
+      "active": 581,
+      "metered": 587,
+      "billed": 47393317,
+      "estimated": 1179409,
+      "estimated_pct": 2.5,
+      "under": 635207,
+      "under_pct": 1.34,
+      "aged": 40,
+      "aged_pct": 6.8,
+      "median_age": 7
+    },
+    {
+      "district": "South zone",
+      "accounts": 655,
+      "active": 646,
+      "metered": 652,
+      "billed": 51405196,
+      "estimated": 1279740,
+      "estimated_pct": 2.5,
+      "under": 671502,
+      "under_pct": 1.31,
+      "aged": 46,
+      "aged_pct": 7.1,
+      "median_age": 7
+    },
+    {
+      "district": "West zone",
+      "accounts": 609,
+      "active": 600,
+      "metered": 606,
+      "billed": 42925564,
+      "estimated": 995479,
+      "estimated_pct": 2.3,
+      "under": 1987620,
+      "under_pct": 4.63,
+      "aged": 526,
+      "aged_pct": 86.8,
+      "median_age": 20
+    },
+    {
+      "district": "Central zone",
+      "accounts": 594,
+      "active": 585,
+      "metered": 591,
+      "billed": 57942013,
+      "estimated": 1307485,
+      "estimated_pct": 2.3,
+      "under": 779477,
+      "under_pct": 1.35,
+      "aged": 46,
+      "aged_pct": 7.8,
+      "median_age": 7
+    },
+    {
+      "district": "Transmission main",
+      "accounts": 1,
+      "active": 1,
+      "metered": 1,
+      "billed": 41146982,
+      "estimated": 0,
+      "estimated_pct": 0.0,
+      "under": 0,
+      "under_pct": 0.0,
+      "aged": 0,
+      "aged_pct": 0.0,
+      "median_age": 4
+    }
+  ],
+  "night_flow": [
+    {
+      "district": "North zone",
+      "known": true,
+      "interval": 60,
+      "readings": 8759,
+      "inflow": 66020976,
+      "nights": 365,
+      "weeks": [
+        {
+          "week": "2025-06-30",
+          "nights": 6,
+          "mnf": 48.0,
+          "legit": 23.6,
+          "net": 24.3
+        },
+        {
+          "week": "2025-07-07",
+          "nights": 7,
+          "mnf": 47.1,
+          "legit": 23.6,
+          "net": 23.5
+        },
+        {
+          "week": "2025-07-14",
+          "nights": 7,
+          "mnf": 45.4,
+          "legit": 23.6,
+          "net": 21.8
+        },
+        {
+          "week": "2025-07-21",
+          "nights": 7,
+          "mnf": 41.3,
+          "legit": 23.6,
+          "net": 17.6
+        },
+        {
+          "week": "2025-07-28",
+          "nights": 7,
+          "mnf": 45.9,
+          "legit": 23.6,
+          "net": 22.2
+        },
+        {
+          "week": "2025-08-04",
+          "nights": 7,
+          "mnf": 41.8,
+          "legit": 23.6,
+          "net": 18.1
+        },
+        {
+          "week": "2025-08-11",
+          "nights": 7,
+          "mnf": 42.1,
+          "legit": 23.6,
+          "net": 18.4
+        },
+        {
+          "week": "2025-08-18",
+          "nights": 7,
+          "mnf": 34.8,
+          "legit": 23.6,
+          "net": 11.2
+        },
+        {
+          "week": "2025-08-25",
+          "nights": 7,
+          "mnf": 40.3,
+          "legit": 23.6,
+          "net": 16.7
+        },
+        {
+          "week": "2025-09-01",
+          "nights": 7,
+          "mnf": 43.2,
+          "legit": 23.6,
+          "net": 19.5
+        },
+        {
+          "week": "2025-09-08",
+          "nights": 7,
+          "mnf": 43.7,
+          "legit": 23.6,
+          "net": 20.1
+        },
+        {
+          "week": "2025-09-15",
+          "nights": 7,
+          "mnf": 39.1,
+          "legit": 23.6,
+          "net": 15.5
+        },
+        {
+          "week": "2025-09-22",
+          "nights": 7,
+          "mnf": 39.5,
+          "legit": 23.6,
+          "net": 15.8
+        },
+        {
+          "week": "2025-09-29",
+          "nights": 7,
+          "mnf": 36.8,
+          "legit": 13.2,
+          "net": 23.6
+        },
+        {
+          "week": "2025-10-06",
+          "nights": 7,
+          "mnf": 36.6,
+          "legit": 9.0,
+          "net": 27.6
+        },
+        {
+          "week": "2025-10-13",
+          "nights": 7,
+          "mnf": 36.2,
+          "legit": 9.0,
+          "net": 27.3
+        },
+        {
+          "week": "2025-10-20",
+          "nights": 7,
+          "mnf": 34.1,
+          "legit": 9.0,
+          "net": 25.1
+        },
+        {
+          "week": "2025-10-27",
+          "nights": 7,
+          "mnf": 34.6,
+          "legit": 9.0,
+          "net": 25.6
+        },
+        {
+          "week": "2025-11-03",
+          "nights": 7,
+          "mnf": 34.1,
+          "legit": 9.0,
+          "net": 25.1
+        },
+        {
+          "week": "2025-11-10",
+          "nights": 7,
+          "mnf": 32.7,
+          "legit": 9.0,
+          "net": 23.7
+        },
+        {
+          "week": "2025-11-17",
+          "nights": 7,
+          "mnf": 34.7,
+          "legit": 9.0,
+          "net": 25.7
+        },
+        {
+          "week": "2025-11-24",
+          "nights": 7,
+          "mnf": 33.8,
+          "legit": 9.0,
+          "net": 24.8
+        },
+        {
+          "week": "2025-12-01",
+          "nights": 7,
+          "mnf": 31.7,
+          "legit": 9.0,
+          "net": 22.7
+        },
+        {
+          "week": "2025-12-08",
+          "nights": 7,
+          "mnf": 31.0,
+          "legit": 9.0,
+          "net": 22.0
+        },
+        {
+          "week": "2025-12-15",
+          "nights": 7,
+          "mnf": 32.3,
+          "legit": 9.0,
+          "net": 23.3
+        },
+        {
+          "week": "2025-12-22",
+          "nights": 7,
+          "mnf": 33.6,
+          "legit": 9.0,
+          "net": 24.6
+        },
+        {
+          "week": "2025-12-29",
+          "nights": 7,
+          "mnf": 33.3,
+          "legit": 9.0,
+          "net": 24.3
+        },
+        {
+          "week": "2026-01-05",
+          "nights": 7,
+          "mnf": 30.6,
+          "legit": 9.0,
+          "net": 21.6
+        },
+        {
+          "week": "2026-01-12",
+          "nights": 7,
+          "mnf": 30.3,
+          "legit": 9.0,
+          "net": 21.3
+        },
+        {
+          "week": "2026-01-19",
+          "nights": 7,
+          "mnf": 31.1,
+          "legit": 9.0,
+          "net": 22.2
+        },
+        {
+          "week": "2026-01-26",
+          "nights": 7,
+          "mnf": 30.7,
+          "legit": 9.0,
+          "net": 21.8
+        },
+        {
+          "week": "2026-02-02",
+          "nights": 7,
+          "mnf": 33.4,
+          "legit": 9.0,
+          "net": 24.5
+        },
+        {
+          "week": "2026-02-09",
+          "nights": 7,
+          "mnf": 33.7,
+          "legit": 9.0,
+          "net": 24.8
+        },
+        {
+          "week": "2026-02-16",
+          "nights": 7,
+          "mnf": 32.1,
+          "legit": 9.0,
+          "net": 23.1
+        },
+        {
+          "week": "2026-02-23",
+          "nights": 7,
+          "mnf": 32.5,
+          "legit": 9.0,
+          "net": 23.5
+        },
+        {
+          "week": "2026-03-02",
+          "nights": 7,
+          "mnf": 32.8,
+          "legit": 9.0,
+          "net": 23.8
+        },
+        {
+          "week": "2026-03-09",
+          "nights": 7,
+          "mnf": 31.6,
+          "legit": 9.0,
+          "net": 22.7
+        },
+        {
+          "week": "2026-03-16",
+          "nights": 7,
+          "mnf": 32.6,
+          "legit": 9.0,
+          "net": 23.6
+        },
+        {
+          "week": "2026-03-23",
+          "nights": 7,
+          "mnf": 33.2,
+          "legit": 9.0,
+          "net": 24.2
+        },
+        {
+          "week": "2026-03-30",
+          "nights": 7,
+          "mnf": 32.8,
+          "legit": 9.0,
+          "net": 23.9
+        },
+        {
+          "week": "2026-04-06",
+          "nights": 7,
+          "mnf": 32.9,
+          "legit": 9.0,
+          "net": 24.0
+        },
+        {
+          "week": "2026-04-13",
+          "nights": 7,
+          "mnf": 36.3,
+          "legit": 9.0,
+          "net": 27.4
+        },
+        {
+          "week": "2026-04-20",
+          "nights": 7,
+          "mnf": 36.9,
+          "legit": 9.0,
+          "net": 27.9
+        },
+        {
+          "week": "2026-04-27",
+          "nights": 7,
+          "mnf": 37.8,
+          "legit": 15.3,
+          "net": 22.5
+        },
+        {
+          "week": "2026-05-04",
+          "nights": 7,
+          "mnf": 40.8,
+          "legit": 23.6,
+          "net": 17.2
+        },
+        {
+          "week": "2026-05-11",
+          "nights": 7,
+          "mnf": 42.4,
+          "legit": 23.6,
+          "net": 18.7
+        },
+        {
+          "week": "2026-05-18",
+          "nights": 7,
+          "mnf": 41.2,
+          "legit": 23.6,
+          "net": 17.6
+        },
+        {
+          "week": "2026-05-25",
+          "nights": 7,
+          "mnf": 46.1,
+          "legit": 23.6,
+          "net": 22.5
+        },
+        {
+          "week": "2026-06-01",
+          "nights": 7,
+          "mnf": 44.4,
+          "legit": 23.6,
+          "net": 20.8
+        },
+        {
+          "week": "2026-06-08",
+          "nights": 7,
+          "mnf": 48.6,
+          "legit": 23.6,
+          "net": 25.0
+        },
+        {
+          "week": "2026-06-15",
+          "nights": 7,
+          "mnf": 47.6,
+          "legit": 23.6,
+          "net": 23.9
+        },
+        {
+          "week": "2026-06-22",
+          "nights": 7,
+          "mnf": 46.4,
+          "legit": 23.6,
+          "net": 22.7
+        }
+      ],
+      "step": {
+        "week": "2025-09-29",
+        "before": 18.8,
+        "after": 23.5,
+        "rise": 4.7,
+        "weeks_after": 39,
+        "above": 35,
+        "sustain_pct": 89.7,
+        "step": false,
+        "rise_gpd": 6725
+      }
+    },
+    {
+      "district": "East zone",
+      "known": true,
+      "interval": 60,
+      "readings": 8760,
+      "inflow": 65112456,
+      "nights": 365,
+      "weeks": [
+        {
+          "week": "2025-06-30",
+          "nights": 6,
+          "mnf": 45.5,
+          "legit": 16.2,
+          "net": 29.4
+        },
+        {
+          "week": "2025-07-07",
+          "nights": 7,
+          "mnf": 44.7,
+          "legit": 16.2,
+          "net": 28.5
+        },
+        {
+          "week": "2025-07-14",
+          "nights": 7,
+          "mnf": 45.6,
+          "legit": 16.2,
+          "net": 29.5
+        },
+        {
+          "week": "2025-07-21",
+          "nights": 7,
+          "mnf": 43.3,
+          "legit": 16.2,
+          "net": 27.1
+        },
+        {
+          "week": "2025-07-28",
+          "nights": 7,
+          "mnf": 46.1,
+          "legit": 16.2,
+          "net": 29.9
+        },
+        {
+          "week": "2025-08-04",
+          "nights": 7,
+          "mnf": 47.0,
+          "legit": 16.2,
+          "net": 30.8
+        },
+        {
+          "week": "2025-08-11",
+          "nights": 7,
+          "mnf": 47.1,
+          "legit": 16.2,
+          "net": 30.9
+        },
+        {
+          "week": "2025-08-18",
+          "nights": 7,
+          "mnf": 40.6,
+          "legit": 16.2,
+          "net": 24.5
+        },
+        {
+          "week": "2025-08-25",
+          "nights": 7,
+          "mnf": 44.1,
+          "legit": 16.2,
+          "net": 27.9
+        },
+        {
+          "week": "2025-09-01",
+          "nights": 7,
+          "mnf": 45.7,
+          "legit": 16.2,
+          "net": 29.5
+        },
+        {
+          "week": "2025-09-08",
+          "nights": 7,
+          "mnf": 44.3,
+          "legit": 16.2,
+          "net": 28.1
+        },
+        {
+          "week": "2025-09-15",
+          "nights": 7,
+          "mnf": 42.6,
+          "legit": 16.2,
+          "net": 26.5
+        },
+        {
+          "week": "2025-09-22",
+          "nights": 7,
+          "mnf": 43.8,
+          "legit": 16.2,
+          "net": 27.6
+        },
+        {
+          "week": "2025-09-29",
+          "nights": 7,
+          "mnf": 41.1,
+          "legit": 10.9,
+          "net": 30.2
+        },
+        {
+          "week": "2025-10-06",
+          "nights": 7,
+          "mnf": 40.1,
+          "legit": 8.8,
+          "net": 31.3
+        },
+        {
+          "week": "2025-10-13",
+          "nights": 7,
+          "mnf": 40.0,
+          "legit": 8.8,
+          "net": 31.2
+        },
+        {
+          "week": "2025-10-20",
+          "nights": 7,
+          "mnf": 39.2,
+          "legit": 8.8,
+          "net": 30.3
+        },
+        {
+          "week": "2025-10-27",
+          "nights": 7,
+          "mnf": 62.0,
+          "legit": 8.8,
+          "net": 53.1
+        },
+        {
+          "week": "2025-11-03",
+          "nights": 7,
+          "mnf": 65.5,
+          "legit": 8.8,
+          "net": 56.7
+        },
+        {
+          "week": "2025-11-10",
+          "nights": 7,
+          "mnf": 49.9,
+          "legit": 8.8,
+          "net": 41.0
+        },
+        {
+          "week": "2025-11-17",
+          "nights": 7,
+          "mnf": 40.7,
+          "legit": 8.8,
+          "net": 31.9
+        },
+        {
+          "week": "2025-11-24",
+          "nights": 7,
+          "mnf": 39.4,
+          "legit": 8.8,
+          "net": 30.6
+        },
+        {
+          "week": "2025-12-01",
+          "nights": 7,
+          "mnf": 38.9,
+          "legit": 8.8,
+          "net": 30.0
+        },
+        {
+          "week": "2025-12-08",
+          "nights": 7,
+          "mnf": 37.4,
+          "legit": 8.8,
+          "net": 28.5
+        },
+        {
+          "week": "2025-12-15",
+          "nights": 7,
+          "mnf": 38.4,
+          "legit": 8.8,
+          "net": 29.6
+        },
+        {
+          "week": "2025-12-22",
+          "nights": 7,
+          "mnf": 39.2,
+          "legit": 8.8,
+          "net": 30.3
+        },
+        {
+          "week": "2025-12-29",
+          "nights": 7,
+          "mnf": 38.6,
+          "legit": 8.8,
+          "net": 29.8
+        },
+        {
+          "week": "2026-01-05",
+          "nights": 7,
+          "mnf": 37.2,
+          "legit": 8.8,
+          "net": 28.3
+        },
+        {
+          "week": "2026-01-12",
+          "nights": 7,
+          "mnf": 34.5,
+          "legit": 8.8,
+          "net": 25.6
+        },
+        {
+          "week": "2026-01-19",
+          "nights": 7,
+          "mnf": 36.6,
+          "legit": 8.8,
+          "net": 27.7
+        },
+        {
+          "week": "2026-01-26",
+          "nights": 7,
+          "mnf": 37.1,
+          "legit": 8.8,
+          "net": 28.3
+        },
+        {
+          "week": "2026-02-02",
+          "nights": 7,
+          "mnf": 38.6,
+          "legit": 8.8,
+          "net": 29.7
+        },
+        {
+          "week": "2026-02-09",
+          "nights": 7,
+          "mnf": 38.8,
+          "legit": 8.8,
+          "net": 30.0
+        },
+        {
+          "week": "2026-02-16",
+          "nights": 7,
+          "mnf": 40.1,
+          "legit": 8.8,
+          "net": 31.2
+        },
+        {
+          "week": "2026-02-23",
+          "nights": 7,
+          "mnf": 38.8,
+          "legit": 8.8,
+          "net": 29.9
+        },
+        {
+          "week": "2026-03-02",
+          "nights": 7,
+          "mnf": 37.6,
+          "legit": 8.8,
+          "net": 28.7
+        },
+        {
+          "week": "2026-03-09",
+          "nights": 7,
+          "mnf": 36.8,
+          "legit": 8.8,
+          "net": 27.9
+        },
+        {
+          "week": "2026-03-16",
+          "nights": 7,
+          "mnf": 38.3,
+          "legit": 8.8,
+          "net": 29.4
+        },
+        {
+          "week": "2026-03-23",
+          "nights": 7,
+          "mnf": 39.3,
+          "legit": 8.8,
+          "net": 30.5
+        },
+        {
+          "week": "2026-03-30",
+          "nights": 7,
+          "mnf": 40.6,
+          "legit": 8.8,
+          "net": 31.8
+        },
+        {
+          "week": "2026-04-06",
+          "nights": 7,
+          "mnf": 39.0,
+          "legit": 8.8,
+          "net": 30.2
+        },
+        {
+          "week": "2026-04-13",
+          "nights": 7,
+          "mnf": 40.9,
+          "legit": 8.8,
+          "net": 32.1
+        },
+        {
+          "week": "2026-04-20",
+          "nights": 7,
+          "mnf": 41.3,
+          "legit": 8.8,
+          "net": 32.5
+        },
+        {
+          "week": "2026-04-27",
+          "nights": 7,
+          "mnf": 40.2,
+          "legit": 12.0,
+          "net": 28.3
+        },
+        {
+          "week": "2026-05-04",
+          "nights": 7,
+          "mnf": 40.9,
+          "legit": 16.2,
+          "net": 24.7
+        },
+        {
+          "week": "2026-05-11",
+          "nights": 7,
+          "mnf": 43.3,
+          "legit": 16.2,
+          "net": 27.1
+        },
+        {
+          "week": "2026-05-18",
+          "nights": 7,
+          "mnf": 43.0,
+          "legit": 16.2,
+          "net": 26.8
+        },
+        {
+          "week": "2026-05-25",
+          "nights": 7,
+          "mnf": 45.6,
+          "legit": 16.2,
+          "net": 29.4
+        },
+        {
+          "week": "2026-06-01",
+          "nights": 7,
+          "mnf": 43.5,
+          "legit": 16.2,
+          "net": 27.3
+        },
+        {
+          "week": "2026-06-08",
+          "nights": 7,
+          "mnf": 43.1,
+          "legit": 16.2,
+          "net": 26.9
+        },
+        {
+          "week": "2026-06-15",
+          "nights": 7,
+          "mnf": 42.1,
+          "legit": 16.2,
+          "net": 25.9
+        },
+        {
+          "week": "2026-06-22",
+          "nights": 7,
+          "mnf": 42.3,
+          "legit": 16.2,
+          "net": 26.1
+        }
+      ],
+      "step": {
+        "week": "2025-09-29",
+        "before": 28.5,
+        "after": 30.8,
+        "rise": 2.3,
+        "weeks_after": 39,
+        "above": 21,
+        "sustain_pct": 53.8,
+        "step": false,
+        "rise_gpd": 3339
+      }
+    },
+    {
+      "district": "South zone",
+      "known": true,
+      "interval": 60,
+      "readings": 8759,
+      "inflow": 76294188,
+      "nights": 365,
+      "weeks": [
+        {
+          "week": "2025-06-30",
+          "nights": 6,
+          "mnf": 51.7,
+          "legit": 21.1,
+          "net": 30.6
+        },
+        {
+          "week": "2025-07-07",
+          "nights": 7,
+          "mnf": 47.5,
+          "legit": 21.1,
+          "net": 26.4
+        },
+        {
+          "week": "2025-07-14",
+          "nights": 7,
+          "mnf": 47.3,
+          "legit": 21.1,
+          "net": 26.2
+        },
+        {
+          "week": "2025-07-21",
+          "nights": 7,
+          "mnf": 43.0,
+          "legit": 21.1,
+          "net": 21.9
+        },
+        {
+          "week": "2025-07-28",
+          "nights": 7,
+          "mnf": 48.1,
+          "legit": 21.1,
+          "net": 27.0
+        },
+        {
+          "week": "2025-08-04",
+          "nights": 7,
+          "mnf": 48.6,
+          "legit": 21.1,
+          "net": 27.5
+        },
+        {
+          "week": "2025-08-11",
+          "nights": 7,
+          "mnf": 48.2,
+          "legit": 21.1,
+          "net": 27.1
+        },
+        {
+          "week": "2025-08-18",
+          "nights": 7,
+          "mnf": 41.9,
+          "legit": 21.1,
+          "net": 20.8
+        },
+        {
+          "week": "2025-08-25",
+          "nights": 7,
+          "mnf": 46.3,
+          "legit": 21.1,
+          "net": 25.2
+        },
+        {
+          "week": "2025-09-01",
+          "nights": 7,
+          "mnf": 52.0,
+          "legit": 21.1,
+          "net": 30.8
+        },
+        {
+          "week": "2025-09-08",
+          "nights": 7,
+          "mnf": 49.0,
+          "legit": 21.1,
+          "net": 27.9
+        },
+        {
+          "week": "2025-09-15",
+          "nights": 7,
+          "mnf": 44.4,
+          "legit": 21.1,
+          "net": 23.3
+        },
+        {
+          "week": "2025-09-22",
+          "nights": 7,
+          "mnf": 44.6,
+          "legit": 21.1,
+          "net": 23.5
+        },
+        {
+          "week": "2025-09-29",
+          "nights": 7,
+          "mnf": 42.0,
+          "legit": 12.5,
+          "net": 29.5
+        },
+        {
+          "week": "2025-10-06",
+          "nights": 7,
+          "mnf": 41.5,
+          "legit": 9.1,
+          "net": 32.4
+        },
+        {
+          "week": "2025-10-13",
+          "nights": 7,
+          "mnf": 38.8,
+          "legit": 9.1,
+          "net": 29.7
+        },
+        {
+          "week": "2025-10-20",
+          "nights": 7,
+          "mnf": 37.2,
+          "legit": 9.1,
+          "net": 28.1
+        },
+        {
+          "week": "2025-10-27",
+          "nights": 7,
+          "mnf": 37.2,
+          "legit": 9.1,
+          "net": 28.1
+        },
+        {
+          "week": "2025-11-03",
+          "nights": 7,
+          "mnf": 35.5,
+          "legit": 9.1,
+          "net": 26.4
+        },
+        {
+          "week": "2025-11-10",
+          "nights": 7,
+          "mnf": 35.2,
+          "legit": 9.1,
+          "net": 26.1
+        },
+        {
+          "week": "2025-11-17",
+          "nights": 7,
+          "mnf": 37.4,
+          "legit": 9.1,
+          "net": 28.3
+        },
+        {
+          "week": "2025-11-24",
+          "nights": 7,
+          "mnf": 36.3,
+          "legit": 9.1,
+          "net": 27.2
+        },
+        {
+          "week": "2025-12-01",
+          "nights": 7,
+          "mnf": 35.9,
+          "legit": 9.1,
+          "net": 26.8
+        },
+        {
+          "week": "2025-12-08",
+          "nights": 7,
+          "mnf": 36.4,
+          "legit": 9.1,
+          "net": 27.3
+        },
+        {
+          "week": "2025-12-15",
+          "nights": 7,
+          "mnf": 36.0,
+          "legit": 9.1,
+          "net": 26.9
+        },
+        {
+          "week": "2025-12-22",
+          "nights": 7,
+          "mnf": 33.3,
+          "legit": 9.1,
+          "net": 24.1
+        },
+        {
+          "week": "2025-12-29",
+          "nights": 7,
+          "mnf": 33.7,
+          "legit": 9.1,
+          "net": 24.6
+        },
+        {
+          "week": "2026-01-05",
+          "nights": 7,
+          "mnf": 35.4,
+          "legit": 9.1,
+          "net": 26.3
+        },
+        {
+          "week": "2026-01-12",
+          "nights": 7,
+          "mnf": 61.8,
+          "legit": 9.1,
+          "net": 52.6
+        },
+        {
+          "week": "2026-01-19",
+          "nights": 7,
+          "mnf": 74.1,
+          "legit": 9.1,
+          "net": 65.0
+        },
+        {
+          "week": "2026-01-26",
+          "nights": 7,
+          "mnf": 75.7,
+          "legit": 9.1,
+          "net": 66.6
+        },
+        {
+          "week": "2026-02-02",
+          "nights": 7,
+          "mnf": 75.8,
+          "legit": 9.1,
+          "net": 66.7
+        },
+        {
+          "week": "2026-02-09",
+          "nights": 7,
+          "mnf": 74.1,
+          "legit": 9.1,
+          "net": 65.0
+        },
+        {
+          "week": "2026-02-16",
+          "nights": 7,
+          "mnf": 71.6,
+          "legit": 9.1,
+          "net": 62.5
+        },
+        {
+          "week": "2026-02-23",
+          "nights": 7,
+          "mnf": 72.6,
+          "legit": 9.1,
+          "net": 63.5
+        },
+        {
+          "week": "2026-03-02",
+          "nights": 7,
+          "mnf": 71.9,
+          "legit": 9.1,
+          "net": 62.8
+        },
+        {
+          "week": "2026-03-09",
+          "nights": 7,
+          "mnf": 70.1,
+          "legit": 9.1,
+          "net": 61.0
+        },
+        {
+          "week": "2026-03-16",
+          "nights": 7,
+          "mnf": 72.3,
+          "legit": 9.1,
+          "net": 63.2
+        },
+        {
+          "week": "2026-03-23",
+          "nights": 7,
+          "mnf": 72.0,
+          "legit": 9.1,
+          "net": 62.9
+        },
+        {
+          "week": "2026-03-30",
+          "nights": 7,
+          "mnf": 74.0,
+          "legit": 9.1,
+          "net": 64.9
+        },
+        {
+          "week": "2026-04-06",
+          "nights": 7,
+          "mnf": 74.7,
+          "legit": 9.1,
+          "net": 65.6
+        },
+        {
+          "week": "2026-04-13",
+          "nights": 7,
+          "mnf": 79.0,
+          "legit": 9.1,
+          "net": 69.9
+        },
+        {
+          "week": "2026-04-20",
+          "nights": 7,
+          "mnf": 83.1,
+          "legit": 9.1,
+          "net": 74.0
+        },
+        {
+          "week": "2026-04-27",
+          "nights": 7,
+          "mnf": 83.9,
+          "legit": 14.3,
+          "net": 69.6
+        },
+        {
+          "week": "2026-05-04",
+          "nights": 7,
+          "mnf": 85.8,
+          "legit": 21.1,
+          "net": 64.7
+        },
+        {
+          "week": "2026-05-11",
+          "nights": 7,
+          "mnf": 87.5,
+          "legit": 21.1,
+          "net": 66.4
+        },
+        {
+          "week": "2026-05-18",
+          "nights": 7,
+          "mnf": 86.0,
+          "legit": 21.1,
+          "net": 64.9
+        },
+        {
+          "week": "2026-05-25",
+          "nights": 7,
+          "mnf": 89.5,
+          "legit": 21.1,
+          "net": 68.4
+        },
+        {
+          "week": "2026-06-01",
+          "nights": 7,
+          "mnf": 88.9,
+          "legit": 21.1,
+          "net": 67.8
+        },
+        {
+          "week": "2026-06-08",
+          "nights": 7,
+          "mnf": 92.7,
+          "legit": 21.1,
+          "net": 71.5
+        },
+        {
+          "week": "2026-06-15",
+          "nights": 7,
+          "mnf": 91.2,
+          "legit": 21.1,
+          "net": 70.1
+        },
+        {
+          "week": "2026-06-22",
+          "nights": 7,
+          "mnf": 89.6,
+          "legit": 21.1,
+          "net": 68.5
+        }
+      ],
+      "step": {
+        "week": "2026-01-12",
+        "before": 26.8,
+        "after": 65.8,
+        "rise": 39.0,
+        "weeks_after": 24,
+        "above": 24,
+        "sustain_pct": 100.0,
+        "step": true,
+        "rise_gpd": 56113
+      }
+    },
+    {
+      "district": "West zone",
+      "known": true,
+      "interval": 60,
+      "readings": 8760,
+      "inflow": 59218368,
+      "nights": 365,
+      "weeks": [
+        {
+          "week": "2025-06-30",
+          "nights": 6,
+          "mnf": 40.1,
+          "legit": 14.5,
+          "net": 25.6
+        },
+        {
+          "week": "2025-07-07",
+          "nights": 7,
+          "mnf": 38.9,
+          "legit": 14.5,
+          "net": 24.4
+        },
+        {
+          "week": "2025-07-14",
+          "nights": 7,
+          "mnf": 38.4,
+          "legit": 14.5,
+          "net": 23.9
+        },
+        {
+          "week": "2025-07-21",
+          "nights": 7,
+          "mnf": 37.6,
+          "legit": 14.5,
+          "net": 23.1
+        },
+        {
+          "week": "2025-07-28",
+          "nights": 7,
+          "mnf": 38.9,
+          "legit": 14.5,
+          "net": 24.4
+        },
+        {
+          "week": "2025-08-04",
+          "nights": 7,
+          "mnf": 38.3,
+          "legit": 14.5,
+          "net": 23.8
+        },
+        {
+          "week": "2025-08-11",
+          "nights": 7,
+          "mnf": 36.8,
+          "legit": 14.5,
+          "net": 22.3
+        },
+        {
+          "week": "2025-08-18",
+          "nights": 7,
+          "mnf": 35.0,
+          "legit": 14.5,
+          "net": 20.5
+        },
+        {
+          "week": "2025-08-25",
+          "nights": 7,
+          "mnf": 37.2,
+          "legit": 14.5,
+          "net": 22.7
+        },
+        {
+          "week": "2025-09-01",
+          "nights": 7,
+          "mnf": 38.4,
+          "legit": 14.5,
+          "net": 23.9
+        },
+        {
+          "week": "2025-09-08",
+          "nights": 7,
+          "mnf": 39.0,
+          "legit": 14.5,
+          "net": 24.5
+        },
+        {
+          "week": "2025-09-15",
+          "nights": 7,
+          "mnf": 38.8,
+          "legit": 14.5,
+          "net": 24.3
+        },
+        {
+          "week": "2025-09-22",
+          "nights": 7,
+          "mnf": 38.2,
+          "legit": 14.5,
+          "net": 23.7
+        },
+        {
+          "week": "2025-09-29",
+          "nights": 7,
+          "mnf": 35.4,
+          "legit": 10.2,
+          "net": 25.2
+        },
+        {
+          "week": "2025-10-06",
+          "nights": 7,
+          "mnf": 34.6,
+          "legit": 8.5,
+          "net": 26.1
+        },
+        {
+          "week": "2025-10-13",
+          "nights": 7,
+          "mnf": 34.5,
+          "legit": 8.5,
+          "net": 26.0
+        },
+        {
+          "week": "2025-10-20",
+          "nights": 7,
+          "mnf": 34.7,
+          "legit": 8.5,
+          "net": 26.2
+        },
+        {
+          "week": "2025-10-27",
+          "nights": 7,
+          "mnf": 34.3,
+          "legit": 8.5,
+          "net": 25.8
+        },
+        {
+          "week": "2025-11-03",
+          "nights": 7,
+          "mnf": 34.9,
+          "legit": 8.5,
+          "net": 26.4
+        },
+        {
+          "week": "2025-11-10",
+          "nights": 7,
+          "mnf": 36.1,
+          "legit": 8.5,
+          "net": 27.6
+        },
+        {
+          "week": "2025-11-17",
+          "nights": 7,
+          "mnf": 35.8,
+          "legit": 8.5,
+          "net": 27.3
+        },
+        {
+          "week": "2025-11-24",
+          "nights": 7,
+          "mnf": 38.4,
+          "legit": 8.5,
+          "net": 29.9
+        },
+        {
+          "week": "2025-12-01",
+          "nights": 7,
+          "mnf": 36.2,
+          "legit": 8.5,
+          "net": 27.7
+        },
+        {
+          "week": "2025-12-08",
+          "nights": 7,
+          "mnf": 34.2,
+          "legit": 8.5,
+          "net": 25.7
+        },
+        {
+          "week": "2025-12-15",
+          "nights": 7,
+          "mnf": 35.8,
+          "legit": 8.5,
+          "net": 27.3
+        },
+        {
+          "week": "2025-12-22",
+          "nights": 7,
+          "mnf": 34.9,
+          "legit": 8.5,
+          "net": 26.4
+        },
+        {
+          "week": "2025-12-29",
+          "nights": 7,
+          "mnf": 31.5,
+          "legit": 8.5,
+          "net": 23.0
+        },
+        {
+          "week": "2026-01-05",
+          "nights": 7,
+          "mnf": 30.6,
+          "legit": 8.5,
+          "net": 22.1
+        },
+        {
+          "week": "2026-01-12",
+          "nights": 7,
+          "mnf": 31.0,
+          "legit": 8.5,
+          "net": 22.5
+        },
+        {
+          "week": "2026-01-19",
+          "nights": 7,
+          "mnf": 31.0,
+          "legit": 8.5,
+          "net": 22.5
+        },
+        {
+          "week": "2026-01-26",
+          "nights": 7,
+          "mnf": 32.6,
+          "legit": 8.5,
+          "net": 24.1
+        },
+        {
+          "week": "2026-02-02",
+          "nights": 7,
+          "mnf": 32.9,
+          "legit": 8.5,
+          "net": 24.4
+        },
+        {
+          "week": "2026-02-09",
+          "nights": 7,
+          "mnf": 34.1,
+          "legit": 8.5,
+          "net": 25.6
+        },
+        {
+          "week": "2026-02-16",
+          "nights": 7,
+          "mnf": 35.5,
+          "legit": 8.5,
+          "net": 27.0
+        },
+        {
+          "week": "2026-02-23",
+          "nights": 7,
+          "mnf": 35.0,
+          "legit": 8.5,
+          "net": 26.5
+        },
+        {
+          "week": "2026-03-02",
+          "nights": 7,
+          "mnf": 34.6,
+          "legit": 8.5,
+          "net": 26.1
+        },
+        {
+          "week": "2026-03-09",
+          "nights": 7,
+          "mnf": 34.6,
+          "legit": 8.5,
+          "net": 26.1
+        },
+        {
+          "week": "2026-03-16",
+          "nights": 7,
+          "mnf": 35.1,
+          "legit": 8.5,
+          "net": 26.6
+        },
+        {
+          "week": "2026-03-23",
+          "nights": 7,
+          "mnf": 34.5,
+          "legit": 8.5,
+          "net": 26.0
+        },
+        {
+          "week": "2026-03-30",
+          "nights": 7,
+          "mnf": 35.0,
+          "legit": 8.5,
+          "net": 26.5
+        },
+        {
+          "week": "2026-04-06",
+          "nights": 7,
+          "mnf": 36.5,
+          "legit": 8.5,
+          "net": 28.0
+        },
+        {
+          "week": "2026-04-13",
+          "nights": 7,
+          "mnf": 36.3,
+          "legit": 8.5,
+          "net": 27.8
+        },
+        {
+          "week": "2026-04-20",
+          "nights": 7,
+          "mnf": 36.8,
+          "legit": 8.5,
+          "net": 28.3
+        },
+        {
+          "week": "2026-04-27",
+          "nights": 7,
+          "mnf": 37.5,
+          "legit": 11.1,
+          "net": 26.4
+        },
+        {
+          "week": "2026-05-04",
+          "nights": 7,
+          "mnf": 38.5,
+          "legit": 14.5,
+          "net": 24.0
+        },
+        {
+          "week": "2026-05-11",
+          "nights": 7,
+          "mnf": 38.7,
+          "legit": 14.5,
+          "net": 24.2
+        },
+        {
+          "week": "2026-05-18",
+          "nights": 7,
+          "mnf": 39.7,
+          "legit": 14.5,
+          "net": 25.2
+        },
+        {
+          "week": "2026-05-25",
+          "nights": 7,
+          "mnf": 44.0,
+          "legit": 14.5,
+          "net": 29.5
+        },
+        {
+          "week": "2026-06-01",
+          "nights": 7,
+          "mnf": 44.5,
+          "legit": 14.5,
+          "net": 30.0
+        },
+        {
+          "week": "2026-06-08",
+          "nights": 7,
+          "mnf": 44.2,
+          "legit": 14.5,
+          "net": 29.7
+        },
+        {
+          "week": "2026-06-15",
+          "nights": 7,
+          "mnf": 41.5,
+          "legit": 14.5,
+          "net": 27.0
+        },
+        {
+          "week": "2026-06-22",
+          "nights": 7,
+          "mnf": 41.0,
+          "legit": 14.5,
+          "net": 26.5
+        }
+      ],
+      "step": {
+        "week": "2026-05-18",
+        "before": 25.3,
+        "after": 28.0,
+        "rise": 2.7,
+        "weeks_after": 6,
+        "above": 4,
+        "sustain_pct": 66.7,
+        "step": false,
+        "rise_gpd": 3915
+      }
+    },
+    {
+      "district": "Central zone",
+      "known": true,
+      "interval": 15,
+      "readings": 35040,
+      "inflow": 75313647,
+      "nights": 365,
+      "weeks": [
+        {
+          "week": "2025-06-30",
+          "nights": 6,
+          "mnf": 49.3,
+          "legit": 19.6,
+          "net": 29.6
+        },
+        {
+          "week": "2025-07-07",
+          "nights": 7,
+          "mnf": 45.8,
+          "legit": 19.6,
+          "net": 26.2
+        },
+        {
+          "week": "2025-07-14",
+          "nights": 7,
+          "mnf": 46.3,
+          "legit": 19.6,
+          "net": 26.6
+        },
+        {
+          "week": "2025-07-21",
+          "nights": 7,
+          "mnf": 42.3,
+          "legit": 19.6,
+          "net": 22.7
+        },
+        {
+          "week": "2025-07-28",
+          "nights": 7,
+          "mnf": 45.1,
+          "legit": 19.6,
+          "net": 25.5
+        },
+        {
+          "week": "2025-08-04",
+          "nights": 7,
+          "mnf": 45.2,
+          "legit": 19.6,
+          "net": 25.6
+        },
+        {
+          "week": "2025-08-11",
+          "nights": 7,
+          "mnf": 44.6,
+          "legit": 19.6,
+          "net": 25.0
+        },
+        {
+          "week": "2025-08-18",
+          "nights": 7,
+          "mnf": 41.4,
+          "legit": 19.6,
+          "net": 21.8
+        },
+        {
+          "week": "2025-08-25",
+          "nights": 7,
+          "mnf": 46.0,
+          "legit": 19.6,
+          "net": 26.4
+        },
+        {
+          "week": "2025-09-01",
+          "nights": 7,
+          "mnf": 48.0,
+          "legit": 19.6,
+          "net": 28.3
+        },
+        {
+          "week": "2025-09-08",
+          "nights": 7,
+          "mnf": 49.9,
+          "legit": 19.6,
+          "net": 30.2
+        },
+        {
+          "week": "2025-09-15",
+          "nights": 7,
+          "mnf": 44.1,
+          "legit": 19.6,
+          "net": 24.4
+        },
+        {
+          "week": "2025-09-22",
+          "nights": 7,
+          "mnf": 44.6,
+          "legit": 19.6,
+          "net": 24.9
+        },
+        {
+          "week": "2025-09-29",
+          "nights": 7,
+          "mnf": 42.1,
+          "legit": 12.5,
+          "net": 29.6
+        },
+        {
+          "week": "2025-10-06",
+          "nights": 7,
+          "mnf": 40.8,
+          "legit": 9.6,
+          "net": 31.2
+        },
+        {
+          "week": "2025-10-13",
+          "nights": 7,
+          "mnf": 40.8,
+          "legit": 9.6,
+          "net": 31.2
+        },
+        {
+          "week": "2025-10-20",
+          "nights": 7,
+          "mnf": 41.1,
+          "legit": 9.6,
+          "net": 31.5
+        },
+        {
+          "week": "2025-10-27",
+          "nights": 7,
+          "mnf": 43.0,
+          "legit": 9.6,
+          "net": 33.3
+        },
+        {
+          "week": "2025-11-03",
+          "nights": 7,
+          "mnf": 40.9,
+          "legit": 9.6,
+          "net": 31.2
+        },
+        {
+          "week": "2025-11-10",
+          "nights": 7,
+          "mnf": 38.8,
+          "legit": 9.6,
+          "net": 29.2
+        },
+        {
+          "week": "2025-11-17",
+          "nights": 7,
+          "mnf": 38.5,
+          "legit": 9.6,
+          "net": 28.8
+        },
+        {
+          "week": "2025-11-24",
+          "nights": 7,
+          "mnf": 38.7,
+          "legit": 9.6,
+          "net": 29.0
+        },
+        {
+          "week": "2025-12-01",
+          "nights": 7,
+          "mnf": 40.0,
+          "legit": 9.6,
+          "net": 30.4
+        },
+        {
+          "week": "2025-12-08",
+          "nights": 7,
+          "mnf": 38.2,
+          "legit": 9.6,
+          "net": 28.6
+        },
+        {
+          "week": "2025-12-15",
+          "nights": 7,
+          "mnf": 38.6,
+          "legit": 9.6,
+          "net": 29.0
+        },
+        {
+          "week": "2025-12-22",
+          "nights": 7,
+          "mnf": 38.3,
+          "legit": 9.6,
+          "net": 28.6
+        },
+        {
+          "week": "2025-12-29",
+          "nights": 7,
+          "mnf": 38.4,
+          "legit": 9.6,
+          "net": 28.7
+        },
+        {
+          "week": "2026-01-05",
+          "nights": 7,
+          "mnf": 38.9,
+          "legit": 9.6,
+          "net": 29.2
+        },
+        {
+          "week": "2026-01-12",
+          "nights": 7,
+          "mnf": 39.2,
+          "legit": 9.6,
+          "net": 29.6
+        },
+        {
+          "week": "2026-01-19",
+          "nights": 7,
+          "mnf": 37.9,
+          "legit": 9.6,
+          "net": 28.3
+        },
+        {
+          "week": "2026-01-26",
+          "nights": 7,
+          "mnf": 39.7,
+          "legit": 9.6,
+          "net": 30.0
+        },
+        {
+          "week": "2026-02-02",
+          "nights": 7,
+          "mnf": 40.8,
+          "legit": 9.6,
+          "net": 31.1
+        },
+        {
+          "week": "2026-02-09",
+          "nights": 7,
+          "mnf": 40.2,
+          "legit": 9.6,
+          "net": 30.5
+        },
+        {
+          "week": "2026-02-16",
+          "nights": 7,
+          "mnf": 40.3,
+          "legit": 9.6,
+          "net": 30.6
+        },
+        {
+          "week": "2026-02-23",
+          "nights": 7,
+          "mnf": 37.3,
+          "legit": 9.6,
+          "net": 27.7
+        },
+        {
+          "week": "2026-03-02",
+          "nights": 7,
+          "mnf": 36.2,
+          "legit": 9.6,
+          "net": 26.6
+        },
+        {
+          "week": "2026-03-09",
+          "nights": 7,
+          "mnf": 38.8,
+          "legit": 9.6,
+          "net": 29.2
+        },
+        {
+          "week": "2026-03-16",
+          "nights": 7,
+          "mnf": 39.5,
+          "legit": 9.6,
+          "net": 29.9
+        },
+        {
+          "week": "2026-03-23",
+          "nights": 7,
+          "mnf": 41.1,
+          "legit": 9.6,
+          "net": 31.4
+        },
+        {
+          "week": "2026-03-30",
+          "nights": 7,
+          "mnf": 39.7,
+          "legit": 9.6,
+          "net": 30.1
+        },
+        {
+          "week": "2026-04-06",
+          "nights": 7,
+          "mnf": 36.9,
+          "legit": 9.6,
+          "net": 27.3
+        },
+        {
+          "week": "2026-04-13",
+          "nights": 7,
+          "mnf": 39.1,
+          "legit": 9.6,
+          "net": 29.5
+        },
+        {
+          "week": "2026-04-20",
+          "nights": 7,
+          "mnf": 42.7,
+          "legit": 9.6,
+          "net": 33.1
+        },
+        {
+          "week": "2026-04-27",
+          "nights": 7,
+          "mnf": 42.2,
+          "legit": 13.9,
+          "net": 28.3
+        },
+        {
+          "week": "2026-05-04",
+          "nights": 7,
+          "mnf": 46.8,
+          "legit": 19.6,
+          "net": 27.1
+        },
+        {
+          "week": "2026-05-11",
+          "nights": 7,
+          "mnf": 48.2,
+          "legit": 19.6,
+          "net": 28.5
+        },
+        {
+          "week": "2026-05-18",
+          "nights": 7,
+          "mnf": 47.5,
+          "legit": 19.6,
+          "net": 27.8
+        },
+        {
+          "week": "2026-05-25",
+          "nights": 7,
+          "mnf": 50.4,
+          "legit": 19.6,
+          "net": 30.7
+        },
+        {
+          "week": "2026-06-01",
+          "nights": 7,
+          "mnf": 49.3,
+          "legit": 19.6,
+          "net": 29.6
+        },
+        {
+          "week": "2026-06-08",
+          "nights": 7,
+          "mnf": 51.9,
+          "legit": 19.6,
+          "net": 32.3
+        },
+        {
+          "week": "2026-06-15",
+          "nights": 7,
+          "mnf": 49.4,
+          "legit": 19.6,
+          "net": 29.7
+        },
+        {
+          "week": "2026-06-22",
+          "nights": 7,
+          "mnf": 47.1,
+          "legit": 19.6,
+          "net": 27.4
+        }
+      ],
+      "step": {
+        "week": "2025-08-25",
+        "before": 25.4,
+        "after": 29.3,
+        "rise": 4.0,
+        "weeks_after": 44,
+        "above": 38,
+        "sustain_pct": 86.4,
+        "step": false,
+        "rise_gpd": 5712
+      }
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2025-07",
+      "production": 37535383,
+      "billed_actual": 29220187,
+      "billed_estimated": 712455
+    },
+    {
+      "month": "2025-08",
+      "production": 36162585,
+      "billed_actual": 28063901,
+      "billed_estimated": 544656
+    },
+    {
+      "month": "2025-09",
+      "production": 34402949,
+      "billed_actual": 25867291,
+      "billed_estimated": 509025
+    },
+    {
+      "month": "2025-10",
+      "production": 32261911,
+      "billed_actual": 24177609,
+      "billed_estimated": 459874
+    },
+    {
+      "month": "2025-11",
+      "production": 28429557,
+      "billed_actual": 20730821,
+      "billed_estimated": 478771
+    },
+    {
+      "month": "2025-12",
+      "production": 27212390,
+      "billed_actual": 20076172,
+      "billed_estimated": 460662
+    },
+    {
+      "month": "2026-01",
+      "production": 27277393,
+      "billed_actual": 19654351,
+      "billed_estimated": 429548
+    },
+    {
+      "month": "2026-02",
+      "production": 26780556,
+      "billed_actual": 18094616,
+      "billed_estimated": 405285
+    },
+    {
+      "month": "2026-03",
+      "production": 30364103,
+      "billed_actual": 21644276,
+      "billed_estimated": 488285
+    },
+    {
+      "month": "2026-04",
+      "production": 32835039,
+      "billed_actual": 23394984,
+      "billed_estimated": 443765
+    },
+    {
+      "month": "2026-05",
+      "production": 37211179,
+      "billed_actual": 27465295,
+      "billed_estimated": 508049
+    },
+    {
+      "month": "2026-06",
+      "production": 37641305,
+      "billed_actual": 28456093,
+      "billed_estimated": 505929
+    }
+  ],
+  "story": {
+    "leak": {
+      "district": "South zone",
+      "week": "2026-01-12",
+      "before": 26.8,
+      "after": 65.8,
+      "rise": 39.0,
+      "weeks_after": 24,
+      "above": 24,
+      "sustain_pct": 100.0,
+      "step": true,
+      "rise_gpd": 56113,
+      "share_before": 17.63,
+      "share_after": 17.57,
+      "share_change_pct": -0.3
+    },
+    "aging": {
+      "district": "West zone",
+      "metered": 606,
+      "aged": 526,
+      "aged_pct": 86.8,
+      "median_age": 20,
+      "under": 1987620,
+      "under_pct": 4.63,
+      "billed": 42925564,
+      "system_under_pct": 1.91,
+      "night_step": false
+    },
+    "text": "Net minimum night flow in South zone stepped up from 26.8 gpm to 65.8 gpm from the week of 2026-01-12 and stayed up: 24 of the 24 weeks since sat above the midpoint. That is about 56,113 gallons a day more water entering the district at night, while billed consumption there held flat (its share of system billed use was 17.63% before and 17.57% after). To investigate: a leak detection survey in that district, recent main or service breaks, and valves between zones. Separately, apparent losses in West zone come mostly from an aging meter population: 526 of its 606 customer meters are 15 years or older (median age 20 years), and estimated under-registration is 1,987.6 thousand gallons, 4.63% of its billed metered consumption against 1.91% across the system. Its net night flow shows no step. To investigate: meter testing and a replacement plan for the oldest meters.",
+    "under_pct_system": 1.91
+  },
+  "rules": {
+    "DQ001": {
+      "severity": "error",
+      "title": "Unreadable date or timestamp",
+      "count": 2
+    },
+    "DQ002": {
+      "severity": "error",
+      "title": "Unknown account",
+      "count": 2
+    },
+    "DQ003": {
+      "severity": "error",
+      "title": "Negative volume or flow",
+      "count": 2
+    },
+    "DQ004": {
+      "severity": "error",
+      "title": "Unreadable value",
+      "count": 2
+    },
+    "DQ005": {
+      "severity": "error",
+      "title": "Duplicate row",
+      "count": 2
+    },
+    "WL001": {
+      "severity": "review",
+      "title": "Read went backwards without a meter change",
+      "count": 3
+    },
+    "WL002": {
+      "severity": "review",
+      "title": "Long run of estimated reads",
+      "count": 2
+    },
+    "WL003": {
+      "severity": "review",
+      "title": "Zero consumption on an active account",
+      "count": 3
+    },
+    "WL004": {
+      "severity": "review",
+      "title": "Consumption spike against the account's history",
+      "count": 3
+    },
+    "WL005": {
+      "severity": "review",
+      "title": "Customer meter older than policy",
+      "count": 14
+    },
+    "WL006": {
+      "severity": "review",
+      "title": "Master meter test overdue or outside the accuracy band",
+      "count": 2
+    },
+    "WL007": {
+      "severity": "review",
+      "title": "Production gap day",
+      "count": 3
+    },
+    "WL008": {
+      "severity": "review",
+      "title": "Unbilled use with no method",
+      "count": 2
+    },
+    "WL009": {
+      "severity": "review",
+      "title": "Account in an unknown district",
+      "count": 2
+    },
+    "WL010": {
+      "severity": "review",
+      "title": "Duplicate read",
+      "count": 2
+    }
+  },
+  "findings": [
+    {
+      "file": "customers.csv",
+      "line": 620,
+      "rule": "WL005",
+      "severity": "review",
+      "subject": "A-10619",
+      "field": "meter_install_year",
+      "gallons": 0,
+      "text": "meter installed 2000 is 26 years old at the period end, over the 25-year policy"
+    },
+    {
+      "file": "customers.csv",
+      "line": 1139,
+      "rule": "WL005",
+      "severity": "review",
+      "subject": "A-11138",
+      "field": "meter_install_year",
+      "gallons": 0,
+      "text": "meter installed 2000 is 26 years old at the period end, over the 25-year policy"
+    },
+    {
+      "file": "customers.csv",
+      "line": 1338,
+      "rule": "WL005",
+      "severity": "review",
+      "subject": "A-11337",
+      "field": "meter_install_year",
+      "gallons": 0,
+      "text": "meter installed 2000 is 26 years old at the period end, over the 25-year policy"
+    },
+    {
+      "file": "customers.csv",
+      "line": 1362,
+      "rule": "WL005",
+      "severity": "review",
+      "subject": "A-11361",
+      "field": "meter_install_year",
+      "gallons": 0,
+      "text": "meter installed 2000 is 26 years old at the period end, over the 25-year policy"
+    },
+    {
+      "file": "customers.csv",
+      "line": 1467,
+      "rule": "WL005",
+      "severity": "review",
+      "subject": "A-11466",
+      "field": "meter_install_year",
+      "gallons": 0,
+      "text": "meter installed 1998 is 28 years old at the period end, over the 25-year policy"
+    },
+    {
+      "file": "customers.csv",
+      "line": 1535,
+      "rule": "WL005",
+      "severity": "review",
+      "subject": "A-11534",
+      "field": "meter_install_year",
+      "gallons": 0,
+      "text": "meter installed 1995 is 31 years old at the period end, over the 25-year policy"
+    },
+    {
+      "file": "customers.csv",
+      "line": 1717,
+      "rule": "WL005",
+      "severity": "review",
+      "subject": "A-11716",
+      "field": "meter_install_year",
+      "gallons": 0,
+      "text": "meter installed 2000 is 26 years old at the period end, over the 25-year policy"
+    },
+    {
+      "file": "customers.csv",
+      "line": 1940,
+      "rule": "WL005",
+      "severity": "review",
+      "subject": "A-11939",
+      "field": "meter_install_year",
+      "gallons": 0,
+      "text": "meter installed 2000 is 26 years old at the period end, over the 25-year policy"
+    },
+    {
+      "file": "customers.csv",
+      "line": 2026,
+      "rule": "WL005",
+      "severity": "review",
+      "subject": "A-12025",
+      "field": "meter_install_year",
+      "gallons": 0,
+      "text": "meter installed 1998 is 28 years old at the period end, over the 25-year policy"
+    },
+    {
+      "file": "customers.csv",
+      "line": 2118,
+      "rule": "WL005",
+      "severity": "review",
+      "subject": "A-12117",
+      "field": "meter_install_year",
+      "gallons": 0,
+      "text": "meter installed 1996 is 30 years old at the period end, over the 25-year policy"
+    },
+    {
+      "file": "customers.csv",
+      "line": 2312,
+      "rule": "WL005",
+      "severity": "review",
+      "subject": "A-12311",
+      "field": "meter_install_year",
+      "gallons": 0,
+      "text": "meter installed 2000 is 26 years old at the period end, over the 25-year policy"
+    },
+    {
+      "file": "customers.csv",
+      "line": 2574,
+      "rule": "WL009",
+      "severity": "review",
+      "subject": "A-12573",
+      "field": "district",
+      "gallons": 0,
+      "text": "district 'Wet zone' is not in the policy's districts; the account counts in the system balance but in no district"
+    },
+    {
+      "file": "customers.csv",
+      "line": 2587,
+      "rule": "WL009",
+      "severity": "review",
+      "subject": "A-12586",
+      "field": "district",
+      "gallons": 0,
+      "text": "district 'Cetral zone' is not in the policy's districts; the account counts in the system balance but in no district"
+    },
+    {
+      "file": "customers.csv",
+      "line": 2632,
+      "rule": "WL005",
+      "severity": "review",
+      "subject": "A-12631",
+      "field": "meter_install_year",
+      "gallons": 0,
+      "text": "meter installed 2000 is 26 years old at the period end, over the 25-year policy"
+    },
+    {
+      "file": "customers.csv",
+      "line": 2840,
+      "rule": "WL005",
+      "severity": "review",
+      "subject": "A-12839",
+      "field": "meter_install_year",
+      "gallons": 0,
+      "text": "meter installed 2000 is 26 years old at the period end, over the 25-year policy"
+    },
+    {
+      "file": "customers.csv",
+      "line": 2986,
+      "rule": "WL005",
+      "severity": "review",
+      "subject": "A-12985",
+      "field": "meter_install_year",
+      "gallons": 0,
+      "text": "meter installed 1998 is 28 years old at the period end, over the 25-year policy"
+    },
+    {
+      "file": "dma_flows.csv",
+      "line": 8581,
+      "rule": "DQ003",
+      "severity": "error",
+      "subject": "North zone",
+      "field": "inflow_gpm",
+      "gallons": 0,
+      "text": "inflow_gpm: '-160.7' is below zero"
+    },
+    {
+      "file": "dma_flows.csv",
+      "line": 16637,
+      "rule": "DQ005",
+      "severity": "error",
+      "subject": "East zone",
+      "field": "timestamp",
+      "gallons": 0,
+      "text": "East zone already has a flow at 2026-05-25T02:00"
+    },
+    {
+      "file": "dma_flows.csv",
+      "line": 25718,
+      "rule": "DQ004",
+      "severity": "error",
+      "subject": "South zone",
+      "field": "inflow_gpm",
+      "gallons": 0,
+      "text": "inflow_gpm: 'n/a' is not a flow"
+    },
+    {
+      "file": "master_meters.csv",
+      "line": 7,
+      "rule": "WL006",
+      "severity": "review",
+      "subject": "MM-02",
+      "field": "accuracy_pct",
+      "gallons": 0,
+      "text": "latest test of MM-02 (Well 2) read 96.8%, outside the 98.0% to 102.0% band"
+    },
+    {
+      "file": "master_meters.csv",
+      "line": 10,
+      "rule": "WL006",
+      "severity": "review",
+      "subject": "MM-03",
+      "field": "test_date",
+      "gallons": 0,
+      "text": "latest test of MM-03 (Well 3) was 2025-03-26, 461 days before the period end, over the 365-day interval"
+    },
+    {
+      "file": "production.csv",
+      "line": 0,
+      "rule": "WL007",
+      "severity": "review",
+      "subject": "Well 1",
+      "field": "date",
+      "gallons": 0,
+      "text": "no production row for Well 1 on 2026-06-09; the balance does not fill the day"
+    },
+    {
+      "file": "production.csv",
+      "line": 0,
+      "rule": "WL007",
+      "severity": "review",
+      "subject": "Well 2",
+      "field": "date",
+      "gallons": 0,
+      "text": "no production row for Well 2 on 2025-09-12; the balance does not fill the day"
+    },
+    {
+      "file": "production.csv",
+      "line": 0,
+      "rule": "WL007",
+      "severity": "review",
+      "subject": "Well 3",
+      "field": "date",
+      "gallons": 0,
+      "text": "no production row for Well 3 on 2026-03-16; the balance does not fill the day"
+    },
+    {
+      "file": "production.csv",
+      "line": 452,
+      "rule": "DQ005",
+      "severity": "error",
+      "subject": "Well 3",
+      "field": "date",
+      "gallons": 0,
+      "text": "Well 3 already has a row for 2025-10-21"
+    },
+    {
+      "file": "reads.csv",
+      "line": 8424,
+      "rule": "WL002",
+      "severity": "review",
+      "subject": "A-11209",
+      "field": "estimated",
+      "gallons": 0,
+      "text": "4 estimated reads in a row from 2025-08-20 to 2025-11-20"
+    },
+    {
+      "file": "reads.csv",
+      "line": 15179,
+      "rule": "WL001",
+      "severity": "review",
+      "subject": "A-11300",
+      "field": "read",
+      "gallons": 35422,
+      "text": "read on 2025-10-24 is 35,422 gal below the read on 2025-09-23, with no meter change and no rollover"
+    },
+    {
+      "file": "reads.csv",
+      "line": 17777,
+      "rule": "WL004",
+      "severity": "review",
+      "subject": "A-10542",
+      "field": "read",
+      "gallons": 33888,
+      "text": "1,265 gal a day from 2025-10-21 to 2025-11-21 against a median of 172 gal a day in its other cycles"
+    },
+    {
+      "file": "reads.csv",
+      "line": 18088,
+      "rule": "WL003",
+      "severity": "review",
+      "subject": "A-10579",
+      "field": "read",
+      "gallons": 0,
+      "text": "zero consumption for 9 billing cycles in a row, 2025-10-26 to 2026-07-24, on an active commercial account"
+    },
+    {
+      "file": "reads.csv",
+      "line": 18968,
+      "rule": "WL003",
+      "severity": "review",
+      "subject": "A-12623",
+      "field": "read",
+      "gallons": 0,
+      "text": "zero consumption for 8 billing cycles in a row, 2025-11-04 to 2026-07-03, on an active residential account"
+    },
+    {
+      "file": "reads.csv",
+      "line": 21303,
+      "rule": "DQ004",
+      "severity": "error",
+      "subject": "A-10902",
+      "field": "read",
+      "gallons": 0,
+      "text": "read '1007O51' is not a whole number of gallons"
+    },
+    {
+      "file": "reads.csv",
+      "line": 21336,
+      "rule": "WL002",
+      "severity": "review",
+      "subject": "A-11518",
+      "field": "estimated",
+      "gallons": 0,
+      "text": "3 estimated reads in a row from 2025-12-24 to 2026-02-23"
+    },
+    {
+      "file": "reads.csv",
+      "line": 22414,
+      "rule": "WL003",
+      "severity": "review",
+      "subject": "A-11633",
+      "field": "read",
+      "gallons": 0,
+      "text": "zero consumption for 7 billing cycles in a row, 2025-12-09 to 2026-07-08, on an active residential account"
+    },
+    {
+      "file": "reads.csv",
+      "line": 23621,
+      "rule": "WL010",
+      "severity": "review",
+      "subject": "A-11750",
+      "field": "read_date",
+      "gallons": 0,
+      "text": "second read on 2026-01-19 (reads.csv line 23620 has the same date); it adds no billing cycle"
+    },
+    {
+      "file": "reads.csv",
+      "line": 23991,
+      "rule": "WL001",
+      "severity": "review",
+      "subject": "A-12913",
+      "field": "read",
+      "gallons": 32570,
+      "text": "read on 2026-01-21 is 32,570 gal below the read on 2025-12-22, with no meter change and no rollover"
+    },
+    {
+      "file": "reads.csv",
+      "line": 26529,
+      "rule": "DQ001",
+      "severity": "error",
+      "subject": "A-10365",
+      "field": "read_date",
+      "gallons": 0,
+      "text": "read_date: '2026-02-30' is not a real date"
+    },
+    {
+      "file": "reads.csv",
+      "line": 28468,
+      "rule": "DQ002",
+      "severity": "error",
+      "subject": "A-99002",
+      "field": "account",
+      "gallons": 0,
+      "text": "account A-99002 is not in customers.csv"
+    },
+    {
+      "file": "reads.csv",
+      "line": 29089,
+      "rule": "WL001",
+      "severity": "review",
+      "subject": "A-12959",
+      "field": "read",
+      "gallons": 7236,
+      "text": "read on 2026-03-13 is 7,236 gal below the read on 2026-02-13, with no meter change and no rollover"
+    },
+    {
+      "file": "reads.csv",
+      "line": 30513,
+      "rule": "WL010",
+      "severity": "review",
+      "subject": "A-10292",
+      "field": "read_date",
+      "gallons": 0,
+      "text": "second read on 2026-03-24 (reads.csv line 30512 has the same date); it adds no billing cycle"
+    },
+    {
+      "file": "reads.csv",
+      "line": 33057,
+      "rule": "WL004",
+      "severity": "review",
+      "subject": "A-12279",
+      "field": "read",
+      "gallons": 39597,
+      "text": "1,405 gal a day from 2026-03-19 to 2026-04-20 against a median of 167 gal a day in its other cycles"
+    },
+    {
+      "file": "reads.csv",
+      "line": 35775,
+      "rule": "WL004",
+      "severity": "review",
+      "subject": "A-11632",
+      "field": "read",
+      "gallons": 69531,
+      "text": "2,580 gal a day from 2026-04-18 to 2026-05-18 against a median of 263 gal a day in its other cycles"
+    },
+    {
+      "file": "reads.csv",
+      "line": 40896,
+      "rule": "DQ002",
+      "severity": "error",
+      "subject": "A-99001",
+      "field": "account",
+      "gallons": 0,
+      "text": "account A-99001 is not in customers.csv"
+    },
+    {
+      "file": "unbilled.csv",
+      "line": 15,
+      "rule": "DQ001",
+      "severity": "error",
+      "subject": "North zone",
+      "field": "date",
+      "gallons": 0,
+      "text": "date: '09/16/2025' is not a date in the form YYYY-MM-DD"
+    },
+    {
+      "file": "unbilled.csv",
+      "line": 19,
+      "rule": "WL008",
+      "severity": "review",
+      "subject": "South zone",
+      "field": "method",
+      "gallons": 85654,
+      "text": "flushing use of 85,654 gal on 2025-09-26 has no method (measured or estimated); counted as unbilled unmetered"
+    },
+    {
+      "file": "unbilled.csv",
+      "line": 80,
+      "rule": "DQ003",
+      "severity": "error",
+      "subject": "North zone",
+      "field": "volume_gal",
+      "gallons": 0,
+      "text": "volume_gal: '-59574' is below zero"
+    },
+    {
+      "file": "unbilled.csv",
+      "line": 83,
+      "rule": "WL008",
+      "severity": "review",
+      "subject": "East zone",
+      "field": "method",
+      "gallons": 99128,
+      "text": "flushing use of 99,128 gal on 2026-04-29 has no method (measured or estimated); counted as unbilled unmetered"
+    }
+  ]
+}

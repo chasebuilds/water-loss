@@ -1,0 +1,85 @@
+water-loss 0.1.0
+All data is synthetic: Synthetic Water District (fictional), its districts and its sources are invented. The water balance is modeled on the AWWA M36 / IWA water balance; this is a review tool, not an official AWWA audit or validation, and it makes no compliance claim. Every finding is a pattern in the records to review, not a conclusion about anyone. Thresholds and loss assumptions are local policy examples.
+
+Utility: Synthetic Water District (fictional)
+Policy: Example water loss review policy
+Audit period 2025-07-01 to 2026-06-30 (365 days)
+Rows: 1457 production rows from 4 sources, 12 master meter tests, 3,091 accounts, 43,064 reads, 103 unbilled rows, 70,078 district flow readings; data-quality errors 10 (rows left out), review findings 36
+Billing: 36,910 billing cycles closed in the period, 1,041 on an estimated read
+
+Water balance (whole gallons; MG = million gallons)
+line                                     gallons      MG          cost
+Production as metered                    385,557,975  385.558 MG
+  Master meter adjustment                2,556,375    2.556 MG
+System input volume                      388,114,350  388.114 MG
+  Billed metered consumption             292,791,899  292.792 MG
+    of which wholesale (water exported)  41,146,982   41.147 MG
+  Billed unmetered consumption           876,000      0.876 MG
+Billed authorized consumption            293,667,899  293.668 MG
+  Unbilled metered consumption           3,547,970    3.548 MG
+  Unbilled unmetered consumption         1,302,486    1.302 MG
+Unbilled authorized consumption          4,850,456    4.850 MG    $6,887.65
+Authorized consumption                   298,518,355  298.518 MG
+Water losses                             89,595,995   89.596 MG
+  Unauthorized consumption               970,286      0.970 MG
+  Customer metering inaccuracies         4,796,095    4.796 MG
+  Systematic data handling errors        731,980      0.732 MG
+Apparent losses                          6,498,361    6.498 MG    $44,513.77
+Real losses                              83,097,634   83.098 MG   $117,998.64
+Non-revenue water                        94,446,451   94.446 MG   $169,400.06
+
+Non-revenue water 24.3% of system input volume by volume (27.2% of water supplied, system input volume less 41,146,982 gal exported), $169,400.06 by cost (apparent losses at the retail rate $6.85 per 1,000 gal, real losses and unbilled authorized use at the variable production cost $1.42 per 1,000 gal)
+ILI 3.96: CARL 227,665 gal/day (real losses over 365 days) over UARL 57,461 gal/day
+UARL (gallons/day) = (5.41 x Lm + 0.15 x Nc + 7.5 x Lp) x P, with Lm miles of main, Nc service connections, Lp miles of private service line (curb stop to meter) and P average pressure in psi
+Real losses 73.7 gal per connection per day, 3,648 gal per mile of main per day
+
+Story: Net minimum night flow in South zone stepped up from 26.8 gpm to 65.8 gpm from the week of 2026-01-12 and stayed up: 24 of the 24 weeks since sat above the midpoint. That is about 56,113 gallons a day more water entering the district at night, while billed consumption there held flat (its share of system billed use was 17.63% before and 17.57% after). To investigate: a leak detection survey in that district, recent main or service breaks, and valves between zones. Separately, apparent losses in West zone come mostly from an aging meter population: 526 of its 606 customer meters are 15 years or older (median age 20 years), and estimated under-registration is 1,987.6 thousand gallons, 4.63% of its billed metered consumption against 1.91% across the system. Its net night flow shows no step. To investigate: meter testing and a replacement plan for the oldest meters.
+
+Districts (billed metered consumption in thousand gallons)
+district           accounts  metered  billed kgal  estimated kgal  under-registration kgal  under %  meters 15+ yrs
+North zone         640       637      51,812.8     1,184.2         714.3                    1.38%    62
+East zone          590       587      47,393.3     1,179.4         635.2                    1.34%    40
+South zone         655       652      51,405.2     1,279.7         671.5                    1.31%    46
+West zone          609       606      42,925.6     995.5           1,987.6                  4.63%    526
+Central zone       594       591      57,942.0     1,307.5         779.5                    1.35%    46
+Transmission main  1         1        41,147.0     0.0             0.0                      0.00%    0
+
+Net minimum night flow by district (gpm; step = largest rise between weeks)
+district      interval  weeks  before  after  rise  step
+North zone    60 min    52     18.8    23.5   4.7   no
+East zone     60 min    52     28.5    30.8   2.3   no
+South zone    60 min    52     26.8    65.8   39.0  yes, week of 2026-01-12
+West zone     60 min    52     25.3    28.0   2.7   no
+Central zone  15 min    52     25.4    29.3   4.0   no
+
+Master meters (latest test)
+meter  source         last test   accuracy  status
+MM-01  Well 1         2025-12-06  100.22%   ok
+MM-02  Well 2         2026-02-28  96.80%    outside band
+MM-03  Well 3         2025-03-26  99.82%    test overdue
+MM-04  Surface plant  2025-11-02  99.58%    ok
+
+Production by source
+source         meter  days  as metered       corrected
+Surface plant  MM-04  365   126,026,063 gal  126,472,061 gal
+Well 1         MM-01  364   126,431,963 gal  126,167,307 gal
+Well 2         MM-02  364   101,134,290 gal  103,451,682 gal
+Well 3         MM-03  364   31,965,659 gal   32,023,301 gal
+
+Findings by rule (a record can carry more than one)
+rule   severity  count  title
+DQ001  error     2      Unreadable date or timestamp
+DQ002  error     2      Unknown account
+DQ003  error     2      Negative volume or flow
+DQ004  error     2      Unreadable value
+DQ005  error     2      Duplicate row
+WL001  review    3      Read went backwards without a meter change
+WL002  review    2      Long run of estimated reads
+WL003  review    3      Zero consumption on an active account
+WL004  review    3      Consumption spike against the account's history
+WL005  review    14     Customer meter older than policy
+WL006  review    2      Master meter test overdue or outside the accuracy band
+WL007  review    3      Production gap day
+WL008  review    2      Unbilled use with no method
+WL009  review    2      Account in an unknown district
+WL010  review    2      Duplicate read

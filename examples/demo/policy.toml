@@ -1,0 +1,114 @@
+# water-loss policy. These are LOCAL POLICY EXAMPLES for Synthetic Water District (fictional).
+# Every number is a choice a utility might make, not a standard. The balance is modeled on the
+# AWWA M36 / IWA water balance; this is not an official AWWA audit or validation.
+
+[audit]
+name = "Example water loss review policy"
+# The utility named in the report header. synthetic = true opens every report with a notice
+# that the records are invented; set it to false (or leave it out) for a utility's own records.
+utility = "Synthetic Water District (fictional)"
+synthetic = true
+period_start = "2025-07-01"
+period_end = "2026-06-30"
+# Districts the utility knows. A customer in any other district is WL009. Districts with
+# rows in dma_flows.csv get a minimum night flow trend.
+districts = ["North zone", "East zone", "South zone", "West zone", "Central zone",
+             "Transmission main"]
+
+[costs]
+# Dollars per 1,000 gallons. Apparent losses are valued at the retail rate (water that
+# reached a customer but was not billed); real losses and unbilled authorized use at the
+# variable production cost (power and chemicals to produce the water that was lost).
+retail_rate_per_kgal = "6.85"
+variable_production_cost_per_kgal = "1.42"
+
+[apparent]
+# Unauthorized consumption as a percent of system input volume, and systematic data handling
+# error as a percent of billed metered consumption. Both are default assumptions, not
+# measurements.
+unauthorized_pct_of_siv = 0.25
+data_handling_pct_of_billed = 0.25
+
+# Customer meter accuracy by meter age in whole years (period end year less install year):
+# each band starts at min_years and runs to the next band. Billed metered consumption on a
+# meter in a band is taken to be accuracy_pct of the true volume.
+[[meter_age_band]]
+min_years = 0
+accuracy_pct = 99.5
+[[meter_age_band]]
+min_years = 5
+accuracy_pct = 99.0
+[[meter_age_band]]
+min_years = 10
+accuracy_pct = 98.0
+[[meter_age_band]]
+min_years = 15
+accuracy_pct = 96.0
+[[meter_age_band]]
+min_years = 20
+accuracy_pct = 94.5
+
+[billing]
+# Gallons a day billed to an active account with meter_size none (flat rate).
+unmetered_gpd = 160
+
+[uarl]
+# Unavoidable annual real losses inputs. avg_service_length_ft is the private part of a
+# service line, from the curb stop to the meter (0 when meters sit at the curb).
+mains_miles = 62.4
+service_connections = 3091
+avg_service_length_ft = 22
+avg_pressure_psi = 64
+
+[night]
+# Minimum night flow: the lowest hourly average inflow among the clock hours from start_hour
+# up to end_hour (2 to 4 am), less legitimate night use.
+start_hour = 2
+end_hour = 4
+irrigation_months = [5, 6, 7, 8, 9]
+
+[night_use_gph]
+# Legitimate night use per active account, gallons per hour. Irrigation counts only in
+# irrigation_months.
+residential = 0.8
+commercial = 2.5
+irrigation = 40
+wholesale = 0
+
+[rules]
+# A register this size rolls over to zero: a read below the last one, with the last one in
+# the top tenth of the register and the new one in the bottom tenth, is a rollover.
+rollover_gal = 10000000
+# WL002: this many estimated reads in a row.
+estimated_run = 3
+# WL003: this many billing cycles in a row with zero consumption on an active account that is
+# not irrigation (irrigation meters sit idle all winter).
+zero_cycles = 3
+# WL004: gallons a day in a cycle at least spike_multiple times the account's median of its
+# other cycles and at least spike_min_increase_gpd above it, with spike_min_history cycles
+# to compare against.
+spike_multiple = 4
+spike_min_increase_gpd = 300
+spike_min_history = 4
+# WL005: a customer meter older than this many years.
+meter_max_age_years = 25
+# WL006: the latest master meter test more than this many days before the period end, or
+# outside the accuracy band.
+master_test_interval_days = 365
+master_accuracy_low = 98.0
+master_accuracy_high = 102.0
+
+[story]
+# Night flow step: weekly net minimum night flow rising by at least mnf_step_gpm between the
+# weeks before and after a split, at least mnf_min_weeks weeks on each side, with at least
+# mnf_sustain_pct percent of the later weeks above the midpoint. Billed consumption is flat
+# when the district's share of system billed use moved by less than billed_flat_pct percent
+# of itself across the same split.
+mnf_step_gpm = 12
+mnf_min_weeks = 6
+mnf_sustain_pct = 80
+billed_flat_pct = 10
+# Aging meters: the district whose estimated meter under-registration, as a percent of its
+# billed metered use, is at least aging_ratio times the system rate.
+aging_years = 15
+aging_ratio = 1.5

@@ -1,0 +1,47 @@
+file,line,rule,severity,subject,field,gallons,text
+customers.csv,620,WL005,review,A-10619,meter_install_year,0,"meter installed 2000 is 26 years old at the period end, over the 25-year policy"
+customers.csv,1139,WL005,review,A-11138,meter_install_year,0,"meter installed 2000 is 26 years old at the period end, over the 25-year policy"
+customers.csv,1338,WL005,review,A-11337,meter_install_year,0,"meter installed 2000 is 26 years old at the period end, over the 25-year policy"
+customers.csv,1362,WL005,review,A-11361,meter_install_year,0,"meter installed 2000 is 26 years old at the period end, over the 25-year policy"
+customers.csv,1467,WL005,review,A-11466,meter_install_year,0,"meter installed 1998 is 28 years old at the period end, over the 25-year policy"
+customers.csv,1535,WL005,review,A-11534,meter_install_year,0,"meter installed 1995 is 31 years old at the period end, over the 25-year policy"
+customers.csv,1717,WL005,review,A-11716,meter_install_year,0,"meter installed 2000 is 26 years old at the period end, over the 25-year policy"
+customers.csv,1940,WL005,review,A-11939,meter_install_year,0,"meter installed 2000 is 26 years old at the period end, over the 25-year policy"
+customers.csv,2026,WL005,review,A-12025,meter_install_year,0,"meter installed 1998 is 28 years old at the period end, over the 25-year policy"
+customers.csv,2118,WL005,review,A-12117,meter_install_year,0,"meter installed 1996 is 30 years old at the period end, over the 25-year policy"
+customers.csv,2312,WL005,review,A-12311,meter_install_year,0,"meter installed 2000 is 26 years old at the period end, over the 25-year policy"
+customers.csv,2574,WL009,review,A-12573,district,0,district 'Wet zone' is not in the policy's districts; the account counts in the system balance but in no district
+customers.csv,2587,WL009,review,A-12586,district,0,district 'Cetral zone' is not in the policy's districts; the account counts in the system balance but in no district
+customers.csv,2632,WL005,review,A-12631,meter_install_year,0,"meter installed 2000 is 26 years old at the period end, over the 25-year policy"
+customers.csv,2840,WL005,review,A-12839,meter_install_year,0,"meter installed 2000 is 26 years old at the period end, over the 25-year policy"
+customers.csv,2986,WL005,review,A-12985,meter_install_year,0,"meter installed 1998 is 28 years old at the period end, over the 25-year policy"
+dma_flows.csv,8581,DQ003,error,North zone,inflow_gpm,0,inflow_gpm: '-160.7' is below zero
+dma_flows.csv,16637,DQ005,error,East zone,timestamp,0,East zone already has a flow at 2026-05-25T02:00
+dma_flows.csv,25718,DQ004,error,South zone,inflow_gpm,0,inflow_gpm: 'n/a' is not a flow
+master_meters.csv,7,WL006,review,MM-02,accuracy_pct,0,"latest test of MM-02 (Well 2) read 96.8%, outside the 98.0% to 102.0% band"
+master_meters.csv,10,WL006,review,MM-03,test_date,0,"latest test of MM-03 (Well 3) was 2025-03-26, 461 days before the period end, over the 365-day interval"
+production.csv,0,WL007,review,Well 1,date,0,no production row for Well 1 on 2026-06-09; the balance does not fill the day
+production.csv,0,WL007,review,Well 2,date,0,no production row for Well 2 on 2025-09-12; the balance does not fill the day
+production.csv,0,WL007,review,Well 3,date,0,no production row for Well 3 on 2026-03-16; the balance does not fill the day
+production.csv,452,DQ005,error,Well 3,date,0,Well 3 already has a row for 2025-10-21
+reads.csv,8424,WL002,review,A-11209,estimated,0,4 estimated reads in a row from 2025-08-20 to 2025-11-20
+reads.csv,15179,WL001,review,A-11300,read,35422,"read on 2025-10-24 is 35,422 gal below the read on 2025-09-23, with no meter change and no rollover"
+reads.csv,17777,WL004,review,A-10542,read,33888,"1,265 gal a day from 2025-10-21 to 2025-11-21 against a median of 172 gal a day in its other cycles"
+reads.csv,18088,WL003,review,A-10579,read,0,"zero consumption for 9 billing cycles in a row, 2025-10-26 to 2026-07-24, on an active commercial account"
+reads.csv,18968,WL003,review,A-12623,read,0,"zero consumption for 8 billing cycles in a row, 2025-11-04 to 2026-07-03, on an active residential account"
+reads.csv,21303,DQ004,error,A-10902,read,0,read '1007O51' is not a whole number of gallons
+reads.csv,21336,WL002,review,A-11518,estimated,0,3 estimated reads in a row from 2025-12-24 to 2026-02-23
+reads.csv,22414,WL003,review,A-11633,read,0,"zero consumption for 7 billing cycles in a row, 2025-12-09 to 2026-07-08, on an active residential account"
+reads.csv,23621,WL010,review,A-11750,read_date,0,second read on 2026-01-19 (reads.csv line 23620 has the same date); it adds no billing cycle
+reads.csv,23991,WL001,review,A-12913,read,32570,"read on 2026-01-21 is 32,570 gal below the read on 2025-12-22, with no meter change and no rollover"
+reads.csv,26529,DQ001,error,A-10365,read_date,0,read_date: '2026-02-30' is not a real date
+reads.csv,28468,DQ002,error,A-99002,account,0,account A-99002 is not in customers.csv
+reads.csv,29089,WL001,review,A-12959,read,7236,"read on 2026-03-13 is 7,236 gal below the read on 2026-02-13, with no meter change and no rollover"
+reads.csv,30513,WL010,review,A-10292,read_date,0,second read on 2026-03-24 (reads.csv line 30512 has the same date); it adds no billing cycle
+reads.csv,33057,WL004,review,A-12279,read,39597,"1,405 gal a day from 2026-03-19 to 2026-04-20 against a median of 167 gal a day in its other cycles"
+reads.csv,35775,WL004,review,A-11632,read,69531,"2,580 gal a day from 2026-04-18 to 2026-05-18 against a median of 263 gal a day in its other cycles"
+reads.csv,40896,DQ002,error,A-99001,account,0,account A-99001 is not in customers.csv
+unbilled.csv,15,DQ001,error,North zone,date,0,date: '09/16/2025' is not a date in the form YYYY-MM-DD
+unbilled.csv,19,WL008,review,South zone,method,85654,"flushing use of 85,654 gal on 2025-09-26 has no method (measured or estimated); counted as unbilled unmetered"
+unbilled.csv,80,DQ003,error,North zone,volume_gal,0,volume_gal: '-59574' is below zero
+unbilled.csv,83,WL008,review,East zone,method,99128,"flushing use of 99,128 gal on 2026-04-29 has no method (measured or estimated); counted as unbilled unmetered"

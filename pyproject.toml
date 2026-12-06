@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "water-loss"
+version = "0.1.0"
+description = "Water loss audit for a small water utility on synthetic production, master meter tests, customer billing reads, unbilled use and district metered area flows: a water balance modeled on the AWWA M36 / IWA water balance with system input volume corrected for master meter accuracy, billed and unbilled authorized consumption, apparent and real losses, non-revenue water by volume and cost, the infrastructure leakage index, minimum night flow by district and billing cycle consumption with estimated reads apart, plus ten review rules. A review tool, not an official AWWA audit or validation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "chasebuilds" }]
+keywords = ["water-loss", "water-audit", "water-balance", "non-revenue-water", "infrastructure-leakage-index", "minimum-night-flow", "district-metered-area", "water-utility"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Hydrology",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.urls]
+Homepage = "https://github.com/chasebuilds/water-loss"
+
+[project.scripts]
+water-loss = "water_loss.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
